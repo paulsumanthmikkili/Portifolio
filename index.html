@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mikkili Paulsumanth | Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a; /* Dark Slate */
+            --secondary: #334155; /* Lighter Slate */
+            --accent: #38bdf8; /* Sky Blue */
+            --text-light: #f8fafc;
+            --text-dim: #94a3b8;
+            --bg-light: #f1f5f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--primary);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary);
+            color: var(--text-light);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80'); /* Tech Background */
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+            color: var(--text-dim);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background-color: var(--accent);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background-color: #0ea5e9;
+        }
+
+        /* Sections General */
+        section {
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.2rem;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 10px auto 0;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-tag {
+            background-color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            font-weight: 600;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-tag i {
+            color: var(--accent);
+        }
+
+        /* Experience Cards */
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--accent);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .card-title h3 {
+            font-size: 1.4rem;
+        }
+
+        .card-title span {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .card-date {
+            color: #64748b;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .card ul {
+            list-style-position: inside;
+            color: var(--secondary);
+            margin-top: 10px;
+        }
+
+        .card ul li {
+            margin-bottom: 8px;
+        }
+
+        .tech-stack {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* Education */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .edu-card {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .edu-card h3 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact & Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--text-light);
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .social-links {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        .contact-info p {
+            margin: 5px 0;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav ul { display: none; } /* Simplified for demo */
+            .card-header { flex-direction: column; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Mikkili Paulsumanth</div>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>Hi, I'm Mikkili.</h1>
+        <p>Enthusiastic Developer | C++ & Qt Specialist | Full-Stack Engineer</p>
+        <p style="font-size: 1rem; margin-top: -1.5rem; opacity: 0.8;">Passionate about defense projects, algorithms, and real-time systems.</p>
+        <br>
+        <a href="#contact" class="btn">Get In Touch</a>
+    </header>
+
+    <section id="about">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            <span class="skill-tag"><i class="fas fa-code"></i> C / C++</span>
+            <span class="skill-tag"><i class="fab fa-java"></i> Core Java</span>
+            <span class="skill-tag"><i class="fas fa-layer-group"></i> Qt Framework</span>
+            <span class="skill-tag"><i class="fab fa-js"></i> JavaScript</span>
+            <span class="skill-tag"><i class="fab fa-node-js"></i> NodeJS / ExpressJS</span>
+            <span class="skill-tag"><i class="fas fa-database"></i> MongoDB / MySQL</span>
+            <span class="skill-tag"><i class="fab fa-html5"></i> HTML5 & CSS3</span>
+            <span class="skill-tag"><i class="fab fa-git-alt"></i> Git</span>
+        </div>
+    </section>
+
+    <section id="experience" style="background-color: white;">
+        <h2 class="section-title">Professional Experience</h2>
+        <div class="timeline">
+            
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <h3>Intern - Missile Project</h3>
+                        <span>Defense Research & Development Organisation (DRDO)</span>
+                    </div>
+                    <span class="card-date">Aug 2025 - Mar 2026</span>
+                </div>
+                <ul>
+                    <li>Developed a <strong>Qt-based GUI</strong> for user interaction and control of missile parameters.</li>
+                    <li>Wrote and optimized backend <strong>C++ code</strong> to manage data flow and simulation algorithms.</li>
+                    <li>Integrated software modules communicating with embedded hardware systems.</li>
+                    <li>Ensured seamless real-time data exchange between the GUI and backend.</li>
+                </ul>
+                <div class="tech-stack"><strong>Tech Stack:</strong> C++, Qt Framework, Git, Linux</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <h3>Full-Stack Developer</h3>
+                        <span>Bharat Electronics Ltd</span>
+                    </div>
+                    <span class="card-date">Apr 2025 - Jul 2025</span>
+                </div>
+                <ul>
+                    <li>Designed a web-based <strong>Inventory Management System (IMS)</strong>.</li>
+                    <li>Developed features for inventory requests, pending job cards, and spare consumption tracking.</li>
+                    <li>Created a responsive front-end and managed data storage for accurate stock records.</li>
+                </ul>
+                <div class="tech-stack"><strong>Tech Stack:</strong> HTML, CSS, JavaScript, NodeJS, ExpressJS, MongoDB</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <h3>Intern - IoT & Embedded Systems</h3>
+                        <span>Technology Learning Center</span>
+                    </div>
+                    <span class="card-date">Jul 2022 - Dec 2022</span>
+                </div>
+                <ul>
+                    <li>Contributed to an integrated RFID Door Unlocking System project.</li>
+                    <li>Combined Embedded Systems, IoT, and VLSI design concepts for secure access control.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="edu-grid">
+            <div class="edu-card">
+                <i class="fas fa-graduation-cap" style="font-size: 2rem; color: var(--accent); margin-bottom: 10px;"></i>
+                <h3>B.Tech</h3>
+                <p>Kakatiya University College of Engineering</p>
+                <p style="font-size: 0.9rem; opacity: 0.7;">2023 - 2025 | Hanamkonda</p>
+            </div>
+            <div class="edu-card">
+                <i class="fas fa-university" style="font-size: 2rem; color: var(--accent); margin-bottom: 10px;"></i>
+                <h3>Diploma</h3>
+                <p>Samskruti College of Engineering</p>
+                <p style="font-size: 0.9rem; opacity: 0.7;">2020 - 2023 | Hyderabad</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+            <h3>Certifications</h3>
+            <p style="margin-top: 10px;">Full-Stack Development (BEL) • AIML in GeoData (ISRO) • TCS ION Career Edge</p>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>Let's Work Together</h2>
+        <p style="margin-top: 10px; color: #94a3b8;">Open for opportunities in Software Development and Defense Research.</p>
+        
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/mikkilipaulsumanth" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="mailto:paulsumanthmikkili@gmail.com"><i class="fas fa-envelope"></i></a>
+            <a href="tel:9014973049"><i class="fas fa-phone"></i></a>
+        </div>
+
+        <div class="contact-info">
+            <p>Uppal, Hyderabad, India</p>
+            <p>&copy; 2025 Mikkili Paulsumanth. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
